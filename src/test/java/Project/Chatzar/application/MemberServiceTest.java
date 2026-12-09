@@ -24,8 +24,8 @@ class MemberServiceTest {
     @DisplayName("동일한 닉네임으로 가입해도 서로 다른 고유 태그가 할당되어야 한다")
     void join_with_same_nickname_different_tag() {
         String nickname = "피카츄";
-        JoinRequest user1 = new JoinRequest("사용자1", "user1@test.com", "pass123!", nickname, 27L);
-        JoinRequest user2 = new JoinRequest("사용자2", "user2@test.com", "pass123!", nickname, 25L);
+        JoinRequest user1 = new JoinRequest("사용자1", "user1@test.com", "pass123!", nickname, 27L, "MALE");
+        JoinRequest user2 = new JoinRequest("사용자2", "user2@test.com", "pass123!", nickname, 25L, "MALE");
 
         Long id1 = memberService.join(user1).memberId();
         Long id2 = memberService.join(user2).memberId();
@@ -47,7 +47,7 @@ class MemberServiceTest {
     @Test
     @DisplayName("회원가입 시 비밀번호가 암호화되는지 테스트")
     void signUp_success() {
-        JoinRequest request = new JoinRequest("홍길동", "test@test.com", "password123", "길동이", 27L);
+        JoinRequest request = new JoinRequest("홍길동", "test@test.com", "password123", "길동이", 27L, "MALE");
 
         Long savedId = memberService.join(request).memberId();
 

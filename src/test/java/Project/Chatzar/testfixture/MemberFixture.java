@@ -20,6 +20,7 @@ public class MemberFixture {
                 nickname,
                 tag,
                 27L,
+                "MALE",
                 MemberStatus.ACTIVE
         );
     }

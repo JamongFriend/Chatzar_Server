@@ -30,7 +30,7 @@ class AuthServiceTest {
     @Test
     @DisplayName("로그인 시 비밀번호가 틀리면 예외가 발생하는지 테스트")
     void login_wrongPassword() {
-        memberService.join(new JoinRequest("테스터", "wrong_pw_test@test.com", "password123", "닉네임", 20L));
+        memberService.join(new JoinRequest("테스터", "wrong_pw_test@test.com", "password123", "닉네임", 20L, "MALE"));
 
         assertThatThrownBy(() -> authService.login(new LoginRequest("wrong_pw_test@test.com", "wrong_password")))
                 .hasMessage("이메일 또는 비밀번호가 올바르지 않습니다.");
@@ -50,6 +50,7 @@ class AuthServiceTest {
                 "테스트닉네임",
                 "1234",
                 27L,
+                "MALE",
                 MemberStatus.ACTIVE
         );
         memberRepository.save(member);
